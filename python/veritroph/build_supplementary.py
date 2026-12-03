@@ -37,7 +37,15 @@ SI_TEMPLATE = r"""% !TEX program = pdflatex
 \usepackage{setspace}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
+\usepackage{caption}
 \usepackage{float}
+
+\DeclareCaptionLabelSeparator{pipe}{\ \textbar\ }
+\renewcommand{\figurename}{Supplementary Fig.}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\tablename}{Supplementary Table}
+\renewcommand{\thetable}{S\arabic{table}}
+\captionsetup{labelfont=bf, labelsep=pipe, font=small}
 
 \definecolor{Obsidian}{HTML}{0F172A}
 \definecolor{KickerGold}{HTML}{9A7332}
@@ -93,12 +101,12 @@ We further benchmark five composite index functional forms across all 243 territ
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{../figures/figS1_robustness_sensitivity.png}
-\caption*{\textbf{Supplementary Fig. S1 | Global parameter sensitivity, composite aggregator invariance and Stata 17 MP Leave-One-Macro-Region-Out jackknife.} \textbf{a}, Population-weighted global SJ-FSI response across affordability cap $\theta$ and overshoot curvature $\alpha$. \textbf{b}, Spearman rank correlations relative to baseline across five functional aggregators. \textbf{c}, Clustered 95\% confidence intervals of TWFE cold-chain elasticities across winsorized and leave-one-region-out subsamples.}
+\caption{\textbf{Global parameter sensitivity, composite aggregator invariance and Stata 17 MP Leave-One-Macro-Region-Out jackknife.} \textbf{a}, Population-weighted global SJ-FSI response across affordability cap $\theta$ and overshoot curvature $\alpha$. \textbf{b}, Spearman rank correlations relative to baseline across five functional aggregators. \textbf{c}, Clustered 95\% confidence intervals of TWFE cold-chain elasticities across winsorized and leave-one-region-out subsamples.}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption*{\textbf{Supplementary Table S1 | Parametric sensitivity across $\theta$, $\alpha$ and $\tau_{\text{GHG}}$ ($N = 243$, 2024).}}
+\caption{\textbf{Parametric sensitivity across $\theta$, $\alpha$ and $\tau_{\text{GHG}}$ ($N = 243$, 2024).}}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -112,7 +120,7 @@ We further benchmark five composite index functional forms across all 243 territ
 
 \begin{table}[H]
 \centering
-\caption*{\textbf{Supplementary Table S2 | Structural aggregator robustness across 243 territories (2024).}}
+\caption{\textbf{Structural aggregator robustness across 243 territories (2024).}}
 \resizebox{0.94\linewidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -132,7 +140,7 @@ Supplementary Table~S3 compiles all Stata~17 MP robustness regressions estimated
 
 \begin{table}[H]
 \centering
-\caption*{\textbf{Supplementary Table S3 | Stata 17 MP econometric robustness checks: Placebo DiD, 1\%/99\% winsorized TWFE and eight-region LOMO jackknife.}}
+\caption{\textbf{Stata 17 MP econometric robustness checks: Placebo DiD, 1\%/99\% winsorized TWFE and eight-region LOMO jackknife.}}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llccccc@{}}
 \toprule
@@ -152,7 +160,7 @@ To expose subnational inequities masked by national aggregates, VERITROPH~3.0 do
 
 \begin{table}[H]
 \centering
-\caption*{\textbf{Supplementary Table S4 | Subnational Admin-1 SJ-FSI dispersion across 12 flagship economies (96 regions, 2024).}}
+\caption{\textbf{Subnational Admin-1 SJ-FSI dispersion across 12 flagship economies (96 regions, 2024).}}
 \resizebox{0.94\linewidth}{!}{%
 \begin{tabular}{@{}llcccll@{}}
 \toprule
@@ -172,7 +180,7 @@ Every quantitative output in the main article and web observatory derives from 1
 
 \begin{table}[H]
 \centering
-\caption*{\textbf{Supplementary Table S5 | Complete inventory of all 13 versioned VERITROPH 3.0 Apache Parquet records and SHA-256 verification hashes.}}
+\caption{\textbf{Complete inventory of all 13 versioned VERITROPH 3.0 Apache Parquet records and SHA-256 verification hashes.}}
 \resizebox{0.96\linewidth}{!}{%
 \begin{tabular}{@{}lrrl@{}}
 \toprule
@@ -186,7 +194,7 @@ Every quantitative output in the main article and web observatory derives from 1
 
 \begin{table}[H]
 \centering
-\caption*{\textbf{Supplementary Table S6 | Core variable glossary, physical units and provenance domains across Parquet databank tables.}}
+\caption{\textbf{Core variable glossary, physical units and provenance domains across Parquet databank tables.}}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
