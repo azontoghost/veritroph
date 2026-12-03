@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritroph"
+version = "3.0.0"
+description = "Unified farm-to-fork physical MRIO, 9-boundary Safe & Just Food Sustainability Index (SJ-FSI), True Cost Accounting shadow-price engine, and Bayesian FLW databank generator."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Samuel Asumadu Sarkodie", email = "asumadusarkodiesamuel@yahoo.com" }
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "pyarrow>=14.0",
+  "httpx>=0.25",
+  "matplotlib>=3.7",
+  "geopandas>=0.14",
+  "shapely>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["python"]

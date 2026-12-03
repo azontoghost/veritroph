@@ -1,0 +1,6 @@
+v 3
+d VERITROPH 3.0 — Safe & Just Food Sustainability Index & True Cost Databank
+d Author: Samuel Asumadu Sarkodie (Independent Researcher)
+d Email: asumadusarkodiesamuel@yahoo.com
+d ORCID: https://orcid.org/0000-0001-5035-5983
+p veritroph VERITROPH 3.0 Stata Toolkit (sjfsi_databank, sjfsi_calc)

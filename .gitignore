@@ -1,0 +1,54 @@
+# Dependencies & builds
+node_modules/
+build/
+dist/
+coverage/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Environment & credentials
+.env*
+!.env.example
+*.pem
+*.key
+*private*
+*confidential*
+*secret*
+
+# Non-code documents, manuscripts & submission packets (code-only Git push policy)
+paper/
+docs/
+submission/
+manuscript/
+output/
+figures/
+data/raw/
+data/empirical/
+data/databank/
+
+# Binary / dataset / generated artifacts
+*.parquet
+*.dta
+*.rds
+*.RData
+*.pdf
+*.tex
+*.bib
+*.docx
+*.doc
+*.pptx
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.zip
+*.log
+*.aux
+*.out
+*.toc
+!stata/pkg/stata.toc
+*.bbl
+*.blg

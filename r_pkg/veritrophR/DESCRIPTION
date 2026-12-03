@@ -1,0 +1,11 @@
+Package: veritrophR
+Type: Package
+Title: VERITROPH 3.0 Safe & Just Food Sustainability Index and Bayesian FLW Harmonizer
+Version: 3.0.0
+Authors@R: person("Samuel Asumadu", "Sarkodie", email = "asumadusarkodiesamuel@yahoo.com", role = c("aut", "cre"), comment = c(ORCID = "0000-0001-5035-5983"))
+Description: Implements the VERITROPH 3.0 nine-boundary Safe & Just Food Sustainability Index (SJ-FSI), lognormal healthy-diet affordability, and hierarchical Bayesian logit-normal food loss and waste (FLW) harmonization across 243 countries and territories.
+License: MIT
+Encoding: UTF-8
+Imports: stats
+Suggests: testthat
+RoxygenNote: 7.3.2

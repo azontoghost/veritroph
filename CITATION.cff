@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "VERITROPH 3.0: Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index, and True Cost Accounting Platform"
+message: "If you use the VERITROPH 3.0 software, Parquet databank, R package (veritrophR), or Stata toolkit, please cite this metadata."
+type: software
+version: 3.0.0
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/azontoghost/veritroph"
+authors:
+  - family-names: Sarkodie
+    given-names: Samuel Asumadu
+    email: asumadusarkodiesamuel@yahoo.com
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0000-0001-5035-5983"
+keywords:
+  - food-systems
+  - planetary-boundaries
+  - true-cost-accounting
+  - mrio
+  - bayesian-imputation
+  - quaids
+  - stata-package
+  - r-package

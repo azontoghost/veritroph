@@ -1,0 +1,9 @@
+v 3
+d VERITROPH 3.0 — Stata Package for SJ-FSI, 9-Boundary Footprints, and True Cost Accounting
+d Distribution-Date: 20261202
+d Author: Samuel Asumadu Sarkodie, Independent Researcher
+d Support: asumadusarkodiesamuel@yahoo.com | https://orcid.org/0000-0001-5035-5983
+f sjfsi_databank.ado
+f sjfsi_databank.sthlp
+f sjfsi_calc.ado
+f sjfsi_calc.sthlp

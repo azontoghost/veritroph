@@ -1,0 +1,6 @@
+{
+  "name": "VERITROPH 3.0",
+  "description": "VERITROPH 3.0: Unified farm-to-fork physical MRIO, 9-boundary Safe & Just Food Sustainability Index (SJ-FSI), QUAIDS fiscal-substitution engine, Bioavailable NLF, True Cost Accounting, and polyglot Python/R/Stata databank.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

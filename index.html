@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        function isExtNoise(msg, stack, file) {
+          var s = String(msg || '') + ' ' + String(stack || '') + ' ' + String(file || '');
+          return (
+            s.indexOf('chrome-extension://') !== -1 ||
+            s.indexOf('moz-extension://') !== -1 ||
+            s.indexOf('Failed to connect to MetaMask') !== -1
+          );
+        }
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            var r = e && e.reason;
+            var msg = typeof r === 'string' ? r : r && r.message;
+            var stack = r && typeof r === 'object' ? r.stack : '';
+            if (isExtNoise(msg, stack, '')) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (isExtNoise(e.message, e.error && e.error.stack, e.filename)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERITROPH 3.0 — Safe &amp; Just Food Systems Model &amp; True-Cost Databank</title>
+    <meta
+      name="description"
+      content="VERITROPH 3.0: Unified farm-to-fork physical MRIO, QUAIDS demand substitution, bioavailable micronutrient footprints, True Cost Accounting, and polyglot Python/R/Stata databank."
+    />
+    <meta property="og:title" content="VERITROPH 3.0 — Safe &amp; Just Food Systems Model &amp; Databank" />
+    <meta
+      property="og:description"
+      content="VERITROPH 3.0: Unified farm-to-fork physical MRIO, QUAIDS demand substitution, bioavailable micronutrient footprints, True Cost Accounting, and polyglot Python/R/Stata databank."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-[#0f172a] antialiased selection:bg-[#efeae0] selection:text-[#0f172a]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "title": "VERITROPH 3.0: Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index, QUAIDS Demand Substitution, and True Cost Accounting Databank",
+  "version": "3.0.0",
+  "upload_type": "dataset",
+  "description": "Reproducible polyglot (Python, R, Stata) global food-systems databank covering 243 inhabited ISO 3166-1 territories (2015-2024) and 96 Admin-1 subnational units across 12 flagship economies across all 9 EAT-Lancet 2.0 planetary boundaries, unified 5-stage FLW MCMC posteriors, bioavailable nutrient-loss footprints (B-NLF), QUAIDS fiscal welfare counterfactuals, 96x96 bilateral MRIO structural leakage paths, and True Cost shadow prices.",
+  "creators": [
+    {
+      "name": "Sarkodie, Samuel Asumadu",
+      "affiliation": "Independent Researcher",
+      "orcid": "0000-0001-5035-5983"
+    }
+  ],
+  "keywords": [
+    "food security",
+    "food loss and waste",
+    "planetary boundaries",
+    "true cost accounting",
+    "multi-regional input-output",
+    "Bayesian hierarchical modeling",
+    "QUAIDS",
+    "micronutrient bioavailability"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}

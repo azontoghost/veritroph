@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+__pycache__/
+.pytest_cache/
+data/
+output/
+figures/
+manuscript/
+submission/
+.git/
+*.pdf
+*.parquet
+*.dta
+*.env*
