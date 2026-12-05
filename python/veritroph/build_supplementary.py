@@ -240,7 +240,7 @@ Four automated validation gates execute under \texttt{pytest -v tests/} before e
   \item \textbf{Out-of-Sample Shock Replay \& QUAIDS Axioms:} Verifies Slutsky symmetry and homogeneity ($< 10^{-12}$) plus 2017--2024 CPI shock replay ($\text{OOS }R^2 = @@SR_R2@@$, directional spike hit rate $@@SR_HIT@@\%$).
 \end{enumerate}
 
-\noindent All code, schemas, R/Stata packages and automated tests are openly hosted at \url{https://github.com/azontoghost/veritroph}. Researchers can query and validate the released databank in any of the three runtimes:
+\noindent All code, schemas, R/Stata packages and automated tests are openly hosted at \url{https://github.com/azontoghost/veritroph} (release tag \texttt{v3.0.1}) and permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24878186} (all-versions concept DOI: \url{https://doi.org/10.5281/zenodo.24878185}). Researchers can query and validate the released databank in any of the three runtimes:
 \begin{itemize}
   \item \textbf{Python:} \texttt{df = pd.read\_parquet("data/databank/veritroph\_regional\_2024.parquet")}
   \item \textbf{R 4.5.2:} \texttt{source("r\_pkg/veritrophR/R/sjfsi.R"); res <- compute\_sjfsi(df)}

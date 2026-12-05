@@ -8,7 +8,6 @@ import {
   BookmarkPlus,
   Check,
   Database,
-  FileText,
   ImageDown,
   Share2,
   SlidersHorizontal,
@@ -17,7 +16,6 @@ import { CalibrationSidebar } from './components/CalibrationSidebar';
 import { DatabankView } from './components/DatabankView';
 import { FootprintsView } from './components/FootprintsView';
 import { FrontierLabView } from './components/FrontierLabView';
-import { ManuscriptDrawer } from './components/ManuscriptDrawer';
 import { ModelOverviewView } from './components/ModelOverviewView';
 import { PolyglotCodeView } from './components/PolyglotCodeView';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
@@ -78,38 +76,9 @@ export default function App() {
   >({});
   const [savedScenarios, setSavedScenarios] = useState<SavedScenarioSnapshot[]>([]);
   const [provenanceOpen, setProvenanceOpen] = useState(false);
-  const [manuscriptMeta, setManuscriptMeta] = useState<{
-    accessible: boolean;
-    texBytes: number;
-    pdfBytes: number;
-    pages: number;
-  }>({ accessible: false, texBytes: 0, pdfBytes: 0, pages: 6 });
-  const [manuscriptOpen, setManuscriptOpen] = useState(false);
   const [liveStatus, setLiveStatus] = useState<LiveApiStatus | null>(null);
   const [liveLoading, setLiveLoading] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
-
-  // Check local authoring manuscript vault availability
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const host = window.location.hostname.toLowerCase();
-    if (host.includes('ais-pre-')) return;
-    fetch('/api/manuscript/status', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : { accessible: false }))
-      .then((data: { accessible?: boolean; texBytes?: number; pdfBytes?: number; pages?: number }) => {
-        if (data?.accessible) {
-          setManuscriptMeta({
-            accessible: true,
-            texBytes: data.texBytes ?? 0,
-            pdfBytes: data.pdfBytes ?? 0,
-            pages: data.pages ?? 6,
-          });
-        }
-      })
-      .catch(() => {
-        // Keep hidden in production
-      });
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -505,18 +474,6 @@ export default function App() {
                 {shareCopied ? 'Link Copied' : 'Share URL'}
               </button>
 
-              {manuscriptMeta.accessible && (
-                <button
-                  type="button"
-                  onClick={() => setManuscriptOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-[#f9f8f4] border border-[#b08d57] text-[#0f172a] hover:bg-[#f2ede2] rounded-sm transition-colors cursor-pointer"
-                  title="Local authoring manuscript vault"
-                >
-                  <FileText className="w-3.5 h-3.5 text-[#9a7332]" />
-                  Manuscript (.tex / PDF)
-                </button>
-              )}
-
               <button
                 type="button"
                 onClick={() => setProvenanceOpen(true)}
@@ -606,25 +563,6 @@ export default function App() {
         liveLoading={liveLoading}
         onRefreshLive={() => void fetchLiveObservatory(params.selectedRegion, true)}
       />
-
-      {/* Local Scientific Manuscript Drawer (.tex & PDF) */}
-      {manuscriptMeta.accessible && (
-        <ManuscriptDrawer
-          open={manuscriptOpen}
-          onClose={() => setManuscriptOpen(false)}
-          texBytes={manuscriptMeta.texBytes}
-          pdfBytes={manuscriptMeta.pdfBytes}
-          pages={manuscriptMeta.pages}
-          onMetaUpdated={(next) =>
-            setManuscriptMeta((prev) => ({
-              ...prev,
-              texBytes: next.texBytes,
-              pdfBytes: next.pdfBytes,
-              pages: next.pages,
-            }))
-          }
-        />
-      )}
     </div>
   );
 }
