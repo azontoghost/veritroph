@@ -44,6 +44,7 @@ TEX_TEMPLATE = r"""% !TEX program = pdflatex
 \usepackage{fancyhdr}
 \usepackage{caption}
 \usepackage{float}
+\IfFileExists{lineno.sty}{\usepackage{lineno}}{}
 
 \definecolor{Obsidian}{HTML}{0F172A}
 \definecolor{KickerGold}{HTML}{9A7332}
@@ -58,7 +59,7 @@ TEX_TEMPLATE = r"""% !TEX program = pdflatex
   linkcolor=PrussianBlue,
   citecolor=PrussianBlue,
   urlcolor=EmeraldTeal,
-  pdftitle={Reconciling farm-to-fork food attrition, nine planetary boundaries and true social-ecological costs across 243 territories},
+  pdftitle={Reconciling food attrition, nine planetary boundaries and true costs across 243 territories},
   pdfauthor={Samuel Asumadu Sarkodie}
 }
 
@@ -83,7 +84,7 @@ TEX_TEMPLATE = r"""% !TEX program = pdflatex
 \noindent{\scriptsize\bfseries\color{KickerGold}\textsf{NATURE FOOD \quad\textperiodcentered\quad ARTICLE}}
 \vspace{4pt}
 
-\noindent{\LARGE\bfseries\color{Obsidian} Reconciling farm-to-fork food attrition, nine planetary boundaries and true social-ecological costs across 243 territories}
+\noindent{\LARGE\bfseries\color{Obsidian} Reconciling food attrition, nine planetary boundaries and true costs across 243 territories}
 
 \vspace{6pt}
 \noindent{\color{HairlineGold}\rule{\linewidth}{0.85pt}}
@@ -98,6 +99,7 @@ $^{*}$Correspondence: \href{mailto:asumadusarkodiesamuel@yahoo.com}{asumadusarko
 }
 
 \vspace{10pt}
+\IfFileExists{lineno.sty}{\linenumbers}{}
 
 % --- Abstract ---
 \noindent\fcolorbox{HairlineGold}{Alabaster}{%
@@ -105,7 +107,7 @@ $^{*}$Correspondence: \href{mailto:asumadusarkodiesamuel@yahoo.com}{asumadusarko
 \vspace{4pt}
 \noindent{\small\bfseries\color{KickerGold}\textsf{ABSTRACT}}\\[4pt]
 {\small\color{Obsidian}
-Assessments of global nourishment and environmental sustainability remain hampered by three analytical blind spots: supply-chain losses before retail and waste at consumption are governed separately, national food security metrics emphasize dietary calories rather than equitable access to a healthy diet, and food prices omit biosphere, morbidity and living-wage damages. Here we introduce \textbf{VERITROPH~3.0}, an open polyglot computational system uniting Python, R and Stata across 243 inhabited territories (@@POP_B@@~billion people, 2015--2024) and @@ADM_N@@ Admin-1 subnational regions across @@ADM_COUNTRIES@@ flagship economies. By coupling World Bank macroeconomic records with a four-chain hierarchical Bayesian logit-normal imputation model ($\max\hat{R}=@@MAX_RHAT@@$), an explicit $96\times 96$ bilateral physical multi-regional input--output (MRIO) model ($\rho(\mathbf{A})=@@MRIO_RHO@@$) spanning nine Earth-system boundaries, and a Katz--Bonacich trade-shock operator, we quantify how farm-to-fork attrition shapes human nutrition and ecological integrity simultaneously. Under a non-compensatory Safe and Just Food Sustainability Index (SJ-FSI), \textbf{not a single territory (@@CORRIDOR_N@@ of 243) currently occupies the dual corridor of affordable nutrition ($A\ge 0.75$) and planetary compliance ($B\ge 0.75$)}. Globally, population-weighted SJ-FSI averages \textbf{@@PW_SJFSI@@}, @@UNAFF_B@@~billion residents cannot afford a Planetary Health Diet within 52\% of disposable income, and \textbf{@@FLW_MT@@~Mt} of food disappears annually (@@PRE_PCT@@\% prior to retail), forfeiting \textbf{@@PW_NLF@@ adult-equivalent days} of deficiency-weighted micronutrients per person and generating \textbf{US\$@@TC_TN@@~trillion} in true social-ecological cost (@@TC_MULT@@$\times$ the US\$@@MKT_TN@@~trillion market valuation). Our Bayesian stage slopes uncover a \textbf{Cold-Chain Rebound Paradox}: refrigeration slashes storage loss ($\hat{\beta}_{S2}=@@BETA_S2@@$) yet coincides with elevated household plate waste ($\hat{\beta}_{S5}=+@@BETA_S5@@$). Econometric fixed-effects and error-correction estimates in Stata~17 demonstrate that combining cold-chain subsidies, legume reallocation and targeted nutrition vouchers lifts global SJ-FSI by +@@CF_G_DSJ_PTS@@ points (+@@CF_SSA_DSJ_PTS@@ in Sub-Saharan Africa) while lowering food-waste true costs by @@CF_G_PTC@@\%.
+Food-system assessments remain fragmented across disconnected loss and waste accounts, calorie-centric security metrics and unpriced ecological and health externalities. Here we introduce \textbf{VERITROPH~3.0}, an open Python, R and Stata framework harmonizing 243 territories (@@POP_B@@~billion people, 2015--2024) and @@ADM_N@@ Admin-1 subnational regions. Combining a four-chain hierarchical Bayesian logit-normal model ($\max\hat{R}=@@MAX_RHAT@@$), a $96\times 96$ physical multi-regional input--output model ($\rho(\mathbf{A})=@@MRIO_RHO@@$) spanning nine planetary boundaries, and a Katz--Bonacich shock operator, we evaluate a non-compensatory Safe and Just Food Sustainability Index (SJ-FSI). Globally, \textbf{not a single territory (@@CORRIDOR_N@@ of 243) meets both affordable nutrition ($A\ge 0.75$) and planetary safety ($B\ge 0.75$)}, @@UNAFF_B@@~billion people cannot afford a healthy diet, and @@FLW_MT@@~Mt of food disappears annually, forfeiting @@BIO_NLF_PW@@ bioavailable micronutrient days per capita and generating US\$@@TC_TN@@~trillion in true cost. Cold storage suppresses storage loss ($\hat{\beta}_{S2}=@@BETA_S2@@$) yet amplifies household waste ($\hat{\beta}_{S5}=+@@BETA_S5@@$), whereas combined subsidies and nutrition vouchers lift global SJ-FSI by +@@CF_G_DSJ_PTS@@ points (+@@CF_SSA_DSJ_PTS@@ in Sub-Saharan Africa).
 }
 \vspace{4pt}
 \end{minipage}%
@@ -117,7 +119,7 @@ Assessments of global nourishment and environmental sustainability remain hamper
 \section*{Introduction}
 % ============================================================================
 
-Securing nutritious diets for more than eight billion citizens without destabilizing the Holocene biogeochemical envelope is an unresolved structural dilemma of modern governance\cite{rockstrom2023,willett2019,steffen2015}. Contemporary agrifood supply chains generate roughly US\$15~trillion in annual commercial turnover\cite{fao2023}, yet the same production apparatus accounts for approximately one-third of anthropogenic greenhouse gas (GHG) emissions\cite{crippa2021}, over two-thirds of global freshwater abstraction\cite{campbell2017}, and accelerating nitrogen eutrophication, habitat conversion and chemical pesticide loading\cite{poore2018,springmann2018,richardson2023}. Concurrently, persistent income inequality and post-pandemic commodity inflation prevent billions of households from purchasing minimally nutritious food baskets\cite{sofi2024,hirvonen2020,bai2021}. Policy instruments designed in isolation frequently exacerbate this tension: input subsidies that expand caloric grain output often worsen reactive nitrogen runoff\cite{fsec2024}, whereas conservation restrictions lacking income buffers risk pricing vulnerable families out of micronutrient-dense foods\cite{headey2023}.
+Securing nutritious diets for more than eight billion citizens without destabilizing the Holocene biogeochemical envelope is an unresolved structural dilemma of modern governance\cite{rockstrom2023,willett2019,steffen2015,gerten2020}. Contemporary agrifood supply chains generate roughly US\$15~trillion in annual commercial turnover\cite{fao2023}, yet the same production apparatus accounts for approximately one-third of anthropogenic greenhouse gas (GHG) emissions\cite{crippa2021}, over two-thirds of global freshwater abstraction\cite{campbell2017}, and accelerating nitrogen eutrophication, habitat conversion and chemical pesticide loading\cite{poore2018,springmann2018,richardson2023,clark2020}. Concurrently, persistent income inequality and post-pandemic commodity inflation prevent billions of households from purchasing minimally nutritious food baskets\cite{sofi2024,hirvonen2020,bai2021}. Policy instruments designed in isolation frequently exacerbate this tension: input subsidies that expand caloric grain output often worsen reactive nitrogen runoff\cite{fsec2024,schneider2023}, whereas conservation restrictions lacking income buffers risk pricing vulnerable families out of micronutrient-dense foods\cite{headey2023}.
 
 Three methodological schisms prevent researchers and ministries from diagnosing these cross-domain trade-offs coherently. First, \textbf{supply-chain attrition is monitored across two incompatible statistical regimes}. The Food and Agriculture Organization (FAO) Food Loss Index evaluates post-harvest, storage, transport and processing losses prior to retail gates\cite{fao2019}, whereas the United Nations Environment Programme (UNEP) Food Waste Index tracks retail, foodservice and household discards\cite{unep2024}. Reporting each silo separately in raw metric tonnes obscures multiplicative compounding along physical supply chains and assigns identical weight to a kilogram of watery leafy greens and a kilogram of ruminant beef, masking orders-of-magnitude differences in embodied cropland, blue water and bioavailable iron or vitamin~A\cite{kummu2012,chen2020,spang2019}. Second, \textbf{conventional food security indicators conflate caloric sufficiency with sustainable dietary justice}. National rankings built around average energy availability routinely place wealthy nations at the apex even when their consumption patterns transgress nearly every downscaled Earth-system ceiling\cite{bene2019,rockstrom2023,eatlancet2025}. Third, \textbf{observed retail prices fail to register environmental, chronic-disease and labor-equity externalities}\cite{fao2023,hendriks2021}, leaving policymakers without an open, country-resolved dataset of true shadow prices to evaluate agricultural subsidy reform\cite{springmann2021}.
 
@@ -135,7 +137,7 @@ Evaluating all 243 inhabited territories in 2024 using our non-compensatory geom
 
 Decomposing each territory's limiting pillar confirms a nearly complete global bifurcation between deprivation and overshoot (Table~1). Exactly \textbf{@@BN_A@@ territories} are constrained primarily by Pillar~1 (dietary unaffordability), concentrated across Sub-Saharan Africa and lower-income island economies, whereas \textbf{@@BN_B@@ territories} are constrained primarily by Pillar~2 (nine-boundary ecological exceedance), spanning nearly all upper-middle- and high-income nations alongside densely populated agricultural basins; only @@BN_Q@@ territories are bottlenecked primarily by Pillar~3 (nutritional quality and physical retention). In low-income economies ($n=26$), mean household affordability collapses to just 2.2\% even though modest per-capita consumption preserves substantial ecological headroom ($B = 0.619$). By contrast, high-income economies ($n=103$) achieve near-universal affordability (98.9\%) yet experience severe ecological collapse ($B = 0.016$), driving composite SJ-FSI down to \textbf{@@USA_SJ@@} [95\% CrI: @@USA_LO@@--@@USA_HI@@] in the United States and \textbf{@@DEU_SJ@@} [@@DEU_LO@@--@@DEU_HI@@] in Germany.
 
-Disaggregating Pillar~2 across all nine Earth-system boundaries reveals systematic planetary transgression (Fig.~2a and Table~2). Every single territory (243/243) exceeds per-capita safe budgets for climate GHG emissions (population-weighted ratio $4.08\times$ the 620~kg~CO$_2$e~cap$^{-1}$~yr$^{-1}$ threshold\cite{eatlancet2025}), cropland expansion ($1.63\times$), reactive nitrogen and phosphorus runoff ($2.32\times$), ocean acidification ($3.36\times$), atmospheric aerosol loading ($1.79\times$) and stratospheric ozone-depleting nitrous oxide ($2.01\times$). Furthermore, 241 of 243 territories exceed blue freshwater allocations ($1.86\times$) and 220 exceed novel chemical entities ($1.72\times$, driven by synthetic pesticides and agricultural plastics). Only biosphere integrity loss remains below $1.0\times$ in global population-weighted terms ($0.67\times$), yet 77 livestock- and feed-intensive territories already breach their local biodiversity budget, led by high-income ruminant consumers where climate pressure reaches $6.51\times$ and ocean acidification $5.34\times$ safe limits (Fig.~2a). Intermediate economies that combine moderate dietary affordability with plant-forward staples—such as Vietnam ($\text{SJ-FSI}=@@VNM_SJ@@$ [@@VNM_LO@@--@@VNM_HI@@]), India (@@IND_SJ@@ [@@IND_LO@@--@@IND_HI@@]) and Gabon (@@GAB_SJ@@)—rank highest globally, yet remain well below the dual $0.75$ threshold.
+Disaggregating Pillar~2 across all nine Earth-system boundaries reveals systematic planetary transgression (Fig.~2a and Extended Data Table~1). Every single territory (243/243) exceeds per-capita safe budgets for climate GHG emissions (population-weighted ratio $4.08\times$ the 620~kg~CO$_2$e~cap$^{-1}$~yr$^{-1}$ threshold\cite{eatlancet2025}), cropland expansion ($1.63\times$), reactive nitrogen and phosphorus runoff ($2.32\times$), ocean acidification ($3.36\times$), atmospheric aerosol loading ($1.79\times$) and stratospheric ozone-depleting nitrous oxide ($2.01\times$). Furthermore, 241 of 243 territories exceed blue freshwater allocations ($1.86\times$) and 220 exceed novel chemical entities ($1.72\times$, driven by synthetic pesticides and agricultural plastics). Only biosphere integrity loss remains below $1.0\times$ in global population-weighted terms ($0.67\times$), yet 77 livestock- and feed-intensive territories already breach their local biodiversity budget, led by high-income ruminant consumers where climate pressure reaches $6.51\times$ and ocean acidification $5.34\times$ safe limits (Fig.~2a). Intermediate economies that combine moderate dietary affordability with plant-forward staples—such as Vietnam ($\text{SJ-FSI}=@@VNM_SJ@@$ [@@VNM_LO@@--@@VNM_HI@@]), India (@@IND_SJ@@ [@@IND_LO@@--@@IND_HI@@]) and Gabon (@@GAB_SJ@@)—rank highest globally, yet remain well below the dual $0.75$ threshold.
 
 \begin{figure}[H]
 \centering
@@ -147,7 +149,7 @@ Disaggregating Pillar~2 across all nine Earth-system boundaries reveals systemat
 
 Merging FAO pre-retail losses ($S_1$--$S_3$) with UNEP retail and household waste ($S_4$--$S_5$) within a single multiplicative survival chain captures \textbf{@@FLW_MT@@~Mt} of annual global food attrition in 2024 (Fig.~2b). Stage-resolved accounting allocates @@S1_MT@@~Mt to farm harvesting ($S_1$), @@S2_MT@@~Mt to storage and transport ($S_2$), @@S3_MT@@~Mt to industrial processing ($S_3$), @@S4_MT@@~Mt to wholesale and retail ($S_4$), and @@S5_MT@@~Mt to households and foodservice ($S_5$). Overall, pre-retail stages generate \textbf{@@PRE_PCT@@\%} of global waste mass (@@PRE_MT@@~Mt vs.\ @@POST_MT@@~Mt post-retail), but this balance undergoes a dramatic structural shift across development tiers (Table~1). In low-income economies, inadequate hermetic storage and unpaved feeder logistics concentrate \textbf{@@LOW_PRE_PCT@@\%} of attrition before food ever reaches retail shelves (e.g., @@GHA_PRE_PCT@@\% in Ghana and @@KEN_PRE_PCT@@\% in Kenya). Conversely, in high-income regions, mechanized harvesting and refrigerated logistics compress pre-retail losses while abundance and portion sizing shift \textbf{@@HIGH_POST_PCT@@\%} of waste into retail and household bins (@@USA_POST_PCT@@\% in the United States and @@DEU_POST_PCT@@\% in Germany).
 
-Our four-chain R~4.5.2 hierarchical Bayesian MCMC model achieves rigorous multi-chain convergence across every global intercept, random-effect scale and covariate slope ($\max\hat{R}=@@MAX_RHAT@@ < 1.05$, $\min\text{ESS}=@@MIN_ESS@@$; Table~3). Crucially, the estimated stage-specific cold-chain logit slopes ($\beta_{\text{cc},k}$) expose an empirical \textbf{Cold-Chain Rebound Paradox}. Higher cold-chain maturity powerfully suppresses post-harvest losses at the farm ($\hat{\beta}_{S1} = @@BETA_S1@@$, 95\% CrI: $[@@BETA_S1_LO@@, @@BETA_S1_HI@@]$) and storage/transport nodes ($\hat{\beta}_{S2} = @@BETA_S2@@$, 95\% CrI: $[@@BETA_S2_LO@@, @@BETA_S2_HI@@]$), where a one-standard-deviation expansion in refrigeration cuts odds of spoilage by more than half. However, the exact same infrastructure variable carries a strongly positive posterior slope at the household consumption stage ($\hat{\beta}_{S5} = +@@BETA_S5@@$, 95\% CrI: $[@@BETA_S5_LO@@, @@BETA_S5_HI@@]$). As food systems urbanize and cold storage lengthens nominal shelf life, bulk purchasing and consumer date-label confusion translate upstream efficiency gains into elevated downstream household discards unless paired with consumer-facing waste governance\cite{reynolds2019,van2019}. Propagating all 200 posterior MCMC draws yields narrow, policy-informative rank credible intervals for data-rich economies (e.g., Mauritius ranked $[1\text{--}5]$) and appropriately wider bounds where field audits remain sparse (Table~1).
+Our four-chain R~4.5.2 hierarchical Bayesian MCMC model achieves rigorous multi-chain convergence across every global intercept, random-effect scale and covariate slope ($\max\hat{R}=@@MAX_RHAT@@ < 1.05$, $\min\text{ESS}=@@MIN_ESS@@$; Extended Data Table~2)\cite{gelman1992}. Crucially, the estimated stage-specific cold-chain logit slopes ($\beta_{\text{cc},k}$) expose an empirical \textbf{Cold-Chain Rebound Paradox}. Higher cold-chain maturity powerfully suppresses post-harvest losses at the farm ($\hat{\beta}_{S1} = @@BETA_S1@@$, 95\% CrI: $[@@BETA_S1_LO@@, @@BETA_S1_HI@@]$) and storage/transport nodes ($\hat{\beta}_{S2} = @@BETA_S2@@$, 95\% CrI: $[@@BETA_S2_LO@@, @@BETA_S2_HI@@]$), where a one-standard-deviation expansion in refrigeration cuts odds of spoilage by more than half. However, the exact same infrastructure variable carries a strongly positive posterior slope at the household consumption stage ($\hat{\beta}_{S5} = +@@BETA_S5@@$, 95\% CrI: $[@@BETA_S5_LO@@, @@BETA_S5_HI@@]$). As food systems urbanize and cold storage lengthens nominal shelf life, bulk purchasing and consumer date-label confusion translate upstream efficiency gains into elevated downstream household discards unless paired with consumer-facing waste governance\cite{reynolds2019,van2019}. Propagating all 200 posterior MCMC draws yields narrow, policy-informative rank credible intervals for data-rich economies (e.g., Mauritius ranked $[1\text{--}5]$) and appropriately wider bounds where field audits remain sparse (Table~1).
 
 \begin{figure}[H]
 \centering
@@ -157,9 +159,9 @@ Our four-chain R~4.5.2 hierarchical Bayesian MCMC model achieves rigorous multi-
 
 \subsection*{Deficiency-weighted Nutrient-Loss Footprints across macro-regions}
 
-Weighting raw wasted tonnes by commodity edible fractions, micronutrient densities and anemia-calibrated regional deficiency weights ($\omega_{s,n,t}$) demonstrates why mass metrics alone misrepresent nutritional harm (Fig.~3b and Table~4). Globally, farm-to-fork food attrition forfeits \textbf{@@PW_NLF@@ adult-equivalent days of bioavailable micronutrients per person every year}—equivalent to losing more than seven months of an adult's daily iron, zinc, vitamin~A, folate, protein and energy requirements per capita. High-waste, high-income regions exhibit the largest absolute nutritional losses, led by North America (@@NA_NLF@@~days~cap$^{-1}$~yr$^{-1}$) and Europe \& Central Asia (@@ECA_NLF@@~days~cap$^{-1}$~yr$^{-1}$), where substantial volumes of dairy, meat, fruits and vegetables are discarded at retail and home.
+Weighting raw wasted tonnes by commodity edible fractions, micronutrient densities and anemia-calibrated regional deficiency weights ($\omega_{s,n,t}$) demonstrates why mass metrics alone misrepresent nutritional harm (Fig.~3b and Extended Data Table~3). Globally, farm-to-fork food attrition forfeits \textbf{@@PW_NLF@@ adult-equivalent days of bioavailable micronutrients per person every year}—equivalent to losing more than seven months of an adult's daily iron, zinc, vitamin~A, folate, protein and energy requirements per capita. High-waste, high-income regions exhibit the largest absolute nutritional losses, led by North America (@@NA_NLF@@~days~cap$^{-1}$~yr$^{-1}$) and Europe \& Central Asia (@@ECA_NLF@@~days~cap$^{-1}$~yr$^{-1}$), where substantial volumes of dairy, meat, fruits and vegetables are discarded at retail and home.
 
-Yet the human welfare penalty is far harsher in nutrient-deficient macro-regions. In Sub-Saharan Africa, despite per-capita waste mass being substantially lower than in North America, elevated prevalence of iron-deficiency anemia and micronutrient inadequacy amplifies the NLF to \textbf{@@SSA_NLF@@~days~cap$^{-1}$~yr$^{-1}$} alongside only \textbf{@@SSA_A_PCT@@\%} healthy-diet affordability (Table~4). In Middle East \& North Africa, high cereal and perishable produce losses coupled with import price sensitivity raise NLF to \textbf{@@MENA_NLF@@~days~cap$^{-1}$~yr$^{-1}$}. South Asia records a comparatively lower per-capita NLF (\textbf{@@SA_NLF@@~days~cap$^{-1}$~yr$^{-1}$}) owing to lower animal-source waste intensity, yet still forfeits hundreds of millions of person-years of bioavailable iron and vitamin~A across a 1.97-billion population.
+Yet the human welfare penalty is far harsher in nutrient-deficient macro-regions. In Sub-Saharan Africa, despite per-capita waste mass being substantially lower than in North America, elevated prevalence of iron-deficiency anemia and micronutrient inadequacy amplifies the NLF to \textbf{@@SSA_NLF@@~days~cap$^{-1}$~yr$^{-1}$} alongside only \textbf{@@SSA_A_PCT@@\%} healthy-diet affordability (Extended Data Table~3). In Middle East \& North Africa, high cereal and perishable produce losses coupled with import price sensitivity raise NLF to \textbf{@@MENA_NLF@@~days~cap$^{-1}$~yr$^{-1}$}. South Asia records a comparatively lower per-capita NLF (\textbf{@@SA_NLF@@~days~cap$^{-1}$~yr$^{-1}$}) owing to lower animal-source waste intensity, yet still forfeits hundreds of millions of person-years of bioavailable iron and vitamin~A across a 1.97-billion population.
 
 \subsection*{True Cost Accounting shadow-price wedges across commodity systems}
 
@@ -175,9 +177,9 @@ Commodity-level price wedges explain the underlying mechanism (Fig.~3a). Across 
 
 \subsection*{Bilateral MRIO Structural Path Analysis and Katz--Bonacich contagion}
 
-To move beyond single-country domestic approximations, we solved an explicit $96\times 96$ physical MRIO linking 12 global agro-industrial producing hubs across 8 commodities ($\rho(\mathbf{A})=@@MRIO_RHO@@$, ensuring convergent Leontief series). Structural Path Analysis (SPA) up to Tier-1 upstream feed and input linkages uncovers two distinct leakage mechanisms driving global waste emissions (Fig.~4a and Table~5). First, \textbf{Tier-1 domestic and cross-border feed cascades} generate tens of megatonnes of hidden emissions: in India, wasted dairy products embody \textbf{@@SPA_1_GHG@@~Mt~CO$_2$e} from upstream livestock/beef-system feed linkages alongside \textbf{@@SPA_5_GHG@@~Mt~CO$_2$e} from upstream cereal feed inputs; similar Tier-1 cereal-to-poultry and feed-to-dairy waste loops appear across the United States (16.0~Mt~CO$_2$e), China (11.3~Mt~CO$_2$e) and the Black Sea grain corridor feeding Russian dairy systems (7.7~Mt~CO$_2$e). Second, \textbf{Tier-0 cross-border import leakage} transfers deforestation and biodiversity pressures onto tropical exporters: wasted beef and poultry in East Asia embody \textbf{16.8~Mt~CO$_2$e} and \textbf{16.5~Mt~CO$_2$e} of Brazilian Cerrado/Amazon production and \textbf{9.6~Mt~CO$_2$e} and \textbf{9.5~Mt~CO$_2$e} of North American production (Table~5).
+To move beyond single-country domestic approximations, we solved an explicit $96\times 96$ physical MRIO linking 12 global agro-industrial producing hubs across 8 commodities ($\rho(\mathbf{A})=@@MRIO_RHO@@$, ensuring convergent Leontief series)\cite{bruckner2019}. Structural Path Analysis (SPA) up to Tier-1 upstream feed and input linkages uncovers two distinct leakage mechanisms driving global waste emissions (Fig.~4a and Extended Data Table~4)\cite{lenzen2003}. First, \textbf{Tier-1 domestic and cross-border feed cascades} generate tens of megatonnes of hidden emissions: in India, wasted dairy products embody \textbf{@@SPA_1_GHG@@~Mt~CO$_2$e} from upstream livestock/beef-system feed linkages alongside \textbf{@@SPA_5_GHG@@~Mt~CO$_2$e} from upstream cereal feed inputs; similar Tier-1 cereal-to-poultry and feed-to-dairy waste loops appear across the United States (16.0~Mt~CO$_2$e), China (11.3~Mt~CO$_2$e) and the Black Sea grain corridor feeding Russian dairy systems (7.7~Mt~CO$_2$e). Second, \textbf{Tier-0 cross-border import leakage} transfers deforestation and biodiversity pressures onto tropical exporters: wasted beef and poultry in East Asia embody \textbf{16.8~Mt~CO$_2$e} and \textbf{16.5~Mt~CO$_2$e} of Brazilian Cerrado/Amazon production and \textbf{9.6~Mt~CO$_2$e} and \textbf{9.5~Mt~CO$_2$e} of North American production (Extended Data Table~4).
 
-Complementing physical leakage, our R~4.5.2 Katz--Bonacich network operator ($\mathbf{M} = (\mathbf{I} - \rho\mathbf{W}_{\text{hub}})^{-1}$) quantifies how external shocks propagate across bilateral staple and feed trade networks (Table~4). Territories in Middle East \& North Africa (mean telecoupled risk score \textbf{@@MENA_RISK@@/100}) and Sub-Saharan Africa (\textbf{@@SSA_RISK@@/100}) face the highest systemic vulnerability to compounding Middle East fertilizer corridor disruptions and El~Ni\~no rainfall anomalies, whereas net exporting hubs such as North America (\textbf{@@NA_RISK@@/100}) remain insulated from trade-mediated price spikes.
+Complementing physical leakage, our R~4.5.2 Katz--Bonacich network operator ($\mathbf{M} = (\mathbf{I} - \rho\mathbf{W}_{\text{hub}})^{-1}$) quantifies how external shocks propagate across bilateral staple and feed trade networks (Extended Data Table~3)\cite{katz1953,bonacich1987}. Territories in Middle East \& North Africa (mean telecoupled risk score \textbf{@@MENA_RISK@@/100}) and Sub-Saharan Africa (\textbf{@@SSA_RISK@@/100}) face the highest systemic vulnerability to compounding Middle East fertilizer corridor disruptions and El~Ni\~no rainfall anomalies, whereas net exporting hubs such as North America (\textbf{@@NA_RISK@@/100}) remain insulated from trade-mediated price spikes.
 
 \begin{figure}[H]
 \centering
@@ -187,15 +189,15 @@ Complementing physical leakage, our R~4.5.2 Katz--Bonacich network operator ($\m
 
 \subsection*{Causal econometric identification and fiscal subsidy-redirection counterfactuals}
 
-Using our installable Stata~17 MP toolkit across the 2015--2024 panel ($N = 2,430$ territory-years; Table~6), two-way fixed-effects (TWFE) regressions with territory-clustered standard errors confirm that cold-chain maturation exerts a statistically significant positive causal effect on SJ-FSI ($\hat{\beta} = @@E_CC_COEF@@$, $\text{SE} = @@E_CC_SE@@$, $p = @@E_CC_PVAL@@$, within-$R^2 = @@E_CC_R2@@$), while El~Ni\~no climate shocks significantly depress SJ-FSI ($\hat{\beta} = @@E_CLIM_COEF@@$, $p = @@E_CLIM_PVAL@@$). Heterogeneity interactions demonstrate that the cold-chain dividend is concentrated disproportionately in low- and lower-middle-income nations (interaction $+@@E_HET_CC@@$, $p < 0.001$), where the same nations also suffer significantly steeper SJ-FSI losses under fertilizer import shocks ($@@E_HET_FT@@$, $p < 0.001$). Dynamic panel error-correction (ARDL-ECM) estimates confirm stable long-run convergence ($\hat{\phi} = @@E_ECM_COEF@@$, $p = @@E_ECM_PVAL@@$), while TWFE estimates on log food-waste True Cost confirm that cold-chain expansion compresses hidden social-ecological waste damages ($\hat{\beta} = @@E_LTC_COEF@@$, $p = @@E_LTC_PVAL@@$). A post-2020 cohort difference-in-differences specification corroborates positive treatment gains among rapid cold-chain adopters ($+@@E_DID_COEF@@$, $p = @@E_DID_PVAL@@$).
+Using our installable Stata~17 MP toolkit across the 2015--2024 panel ($N = 2,430$ territory-years; Table~2), two-way fixed-effects (TWFE) regressions with territory-clustered standard errors confirm that cold-chain maturation exerts a statistically significant positive causal effect on SJ-FSI ($\hat{\beta} = @@E_CC_COEF@@$, $\text{SE} = @@E_CC_SE@@$, $p = @@E_CC_PVAL@@$, within-$R^2 = @@E_CC_R2@@$), while El~Ni\~no climate shocks significantly depress SJ-FSI ($\hat{\beta} = @@E_CLIM_COEF@@$, $p = @@E_CLIM_PVAL@@$). Heterogeneity interactions demonstrate that the cold-chain dividend is concentrated disproportionately in low- and lower-middle-income nations (interaction $+@@E_HET_CC@@$, $p < 0.001$), where the same nations also suffer significantly steeper SJ-FSI losses under fertilizer import shocks ($@@E_HET_FT@@$, $p < 0.001$). Dynamic panel error-correction (ARDL-ECM) estimates confirm stable long-run convergence ($\hat{\phi} = @@E_ECM_COEF@@$, $p = @@E_ECM_PVAL@@$), while TWFE estimates on log food-waste True Cost confirm that cold-chain expansion compresses hidden social-ecological waste damages ($\hat{\beta} = @@E_LTC_COEF@@$, $p = @@E_LTC_PVAL@@$). A post-2020 cohort difference-in-differences specification corroborates positive treatment gains among rapid cold-chain adopters ($+@@E_DID_COEF@@$, $p = @@E_DID_PVAL@@$).
 
-Counterfactual policy simulations in Stata~17 highlight why integrated fiscal packages outperform isolated single-instrument interventions (Fig.~4b and Table~6). Redirecting 20\% of agricultural support toward cold-chain storage raises global SJ-FSI by +0.72 points while lowering global FLW True Cost by 4.8\%; shifting 15\% of livestock/fertilizer subsidies toward nitrogen-fixing legumes lifts global SJ-FSI by +1.97 points and slashes True Cost by 9.5\%; and deploying 10\% of budgets into targeted healthy-diet vouchers raises global SJ-FSI by +2.91 points—including a transformative \textbf{+11.06-point surge in Sub-Saharan Africa}. Pairing all three levers in a Combined Safe \& Just Package lifts global SJ-FSI by \textbf{+@@CF_G_DSJ_PTS@@ points} (\textbf{+@@CF_SSA_DSJ_PTS@@ points} in Sub-Saharan Africa) and cuts global FLW True Cost by \textbf{@@CF_G_PTC@@\%} (from US\$@@TC_TN@@~trillion to US\$@@CF_G_NEW_TC@@~trillion annually).
+Counterfactual policy simulations in Stata~17 highlight why integrated fiscal packages outperform isolated single-instrument interventions (Fig.~4b and Table~2). Redirecting 20\% of agricultural support toward cold-chain storage raises global SJ-FSI by +0.72 points while lowering global FLW True Cost by 4.8\%; shifting 15\% of livestock/fertilizer subsidies toward nitrogen-fixing legumes lifts global SJ-FSI by +1.97 points and slashes True Cost by 9.5\%; and deploying 10\% of budgets into targeted healthy-diet vouchers raises global SJ-FSI by +2.91 points—including a transformative \textbf{+11.06-point surge in Sub-Saharan Africa}. Pairing all three levers in a Combined Safe \& Just Package lifts global SJ-FSI by \textbf{+@@CF_G_DSJ_PTS@@ points} (\textbf{+@@CF_SSA_DSJ_PTS@@ points} in Sub-Saharan Africa) and cuts global FLW True Cost by \textbf{@@CF_G_PTC@@\%} (from US\$@@TC_TN@@~trillion to US\$@@CF_G_NEW_TC@@~trillion annually).
 
 \subsection*{QUAIDS fiscal substitution, phytate bioavailability, Admin-1 disparity and shock validation}
 
-Extending the framework into \textbf{VERITROPH~3.0} resolves four longstanding blind spots in food-policy modeling (Fig.~5). First, solving a Slutsky-symmetric Quadratic Almost Ideal Demand System (QUAIDS) across all 243 territories proves that an uncompensated 35\% ruminant externality tax improves nine-boundary compliance ($+0.070$) yet reduces healthy-diet affordability in lower-income regions ($-2.88$ percentage points in lower-middle-income countries; $-1.52$ percentage points globally). By contrast, recycling tax proceeds into legume, vegetable and fruit subsidies alongside targeted low-income nutrition vouchers (\texttt{Pareto\_SafeJust\_Recycle}) transforms the policy into a Pareto improvement: raising global affordability by $+7.21$ percentage points ($+14.8$ percentage points in lower-middle-income tiers), lifting global SJ-FSI by $+0.0569$, cutting beef demand by $43.0\%$, expanding legume intake by $+153.8\%$ and elevating dietary iron intake by $+21.5\%$ (Fig.~5a).
+Extending the framework into \textbf{VERITROPH~3.0} resolves four longstanding blind spots in food-policy modeling (Fig.~5). First, solving a Slutsky-symmetric Quadratic Almost Ideal Demand System (QUAIDS)\cite{banks1997} across all 243 territories proves that an uncompensated 35\% ruminant externality tax improves nine-boundary compliance ($+0.070$) yet reduces healthy-diet affordability in lower-income regions ($-2.88$ percentage points in lower-middle-income countries; $-1.52$ percentage points globally). By contrast, recycling tax proceeds into legume, vegetable and fruit subsidies alongside targeted low-income nutrition vouchers (\texttt{Pareto\_SafeJust\_Recycle}) transforms the policy into a Pareto improvement: raising global affordability by $+7.21$ percentage points ($+14.8$ percentage points in lower-middle-income tiers), lifting global SJ-FSI by $+0.0569$, cutting beef demand by $43.0\%$, expanding legume intake by $+153.8\%$ and elevating dietary iron intake by $+21.5\%$ (Fig.~5a).
 
-Second, incorporating WHO/FAO heme versus non-heme iron absorption and Miller--Hambidge phytate-zinc saturation lowers effective micronutrient delivery from raw NLF (@@PW_NLF@@~days~cap$^{-1}$~yr$^{-1}$) to a Bioavailable Nutrient-Loss Footprint (B-NLF) of \textbf{@@BIO_NLF_PW@@~days~cap$^{-1}$~yr$^{-1}$} globally, exposing a 27--31\% phytate inhibition gap across cereal- and legume-heavy regions (Fig.~5b). Third, downscaling @@ADM_COUNTRIES@@ flagship economies into @@ADM_N@@ Admin-1 regions exposes wide subnational disparity masked by national averages—spanning $0.24$--$0.56$ across Ghana (Northern Savannah vs.\ Greater Accra), $0.44$--$0.65$ across India (Bihar vs.\ Tamil Nadu), $0.45$--$0.61$ across China (Yunnan--Guizhou vs.\ Shanghai) and $0.27$--$0.46$ across Mexico (Chiapas vs.\ Mexico City; Supplementary Table~S4). Fourth, out-of-sample historical shock replay over 2017--2024 against observed World Bank CPI inflation validates the Katz--Bonacich trade-shock nowcaster ($\text{OOS }R^2=@@SR_R2@@$, directional spike hit rate $@@SR_HIT@@\%$, Fig.~5c). Across 15 parameter perturbations ($\theta\in[0.40,0.63]$, $\alpha\in[1.0,2.5]$, $\tau_{\text{GHG}}\in[\$50,\$300]$~t$^{-1}$), five composite aggregators (Spearman $\rho=0.900$--$0.919$ across non-compensatory forms vs.\ $0.371$ under arithmetic averaging) and eight leave-one-macro-region-out jackknives, zero territories ever enter the Safe and Just corridor and all causal cold-chain elasticities retain their sign (Supplementary Fig.~S1 and Supplementary Tables~S1--S3).
+Second, incorporating WHO/FAO heme versus non-heme iron absorption\cite{whofao2004,hurrell2010} and Miller--Hambidge phytate-zinc saturation\cite{miller2007} lowers effective micronutrient delivery from raw NLF (@@PW_NLF@@ days cap$^{-1}$ yr$^{-1}$) to a Bioavailable Nutrient-Loss Footprint (B-NLF) of \textbf{@@BIO_NLF_PW@@ days cap$^{-1}$ yr$^{-1}$} globally, exposing a 27--31\% phytate inhibition gap across cereal- and legume-heavy regions (Fig.~5b). Third, downscaling @@ADM_COUNTRIES@@ flagship economies into @@ADM_N@@ Admin-1 regions exposes wide subnational disparity masked by national averages—spanning $@@GHA_ADM_MIN@@$--$@@GHA_ADM_MAX@@$ across Ghana (Northern \& Savannah vs.\ Greater Accra), $@@IND_ADM_MIN@@$--$@@IND_ADM_MAX@@$ across India (Bihar \& Jharkhand vs.\ Tamil Nadu \& Kerala), $@@CHN_ADM_MIN@@$--$@@CHN_ADM_MAX@@$ across China (where boundary overshoot depresses Beijing relative to Heilongjiang) and $@@MEX_ADM_MIN@@$--$@@MEX_ADM_MAX@@$ across Mexico (Mexico City vs.\ Chiapas, Oaxaca \& Guerrero; Supplementary Table~S5). Fourth, out-of-sample historical shock replay over 2017--2024 against observed World Bank CPI inflation validates the Katz--Bonacich trade-shock nowcaster ($\text{OOS }R^2=@@SR_R2@@$, directional spike hit rate $@@SR_HIT@@\%$, Fig.~5c). Across 15 parameter perturbations ($\theta\in[0.40,0.63]$, $\alpha\in[1.0,2.5]$, $\tau_{\text{GHG}}\in[\$50,\$300]$~t$^{-1}$), five composite aggregators (Spearman $\rho=0.900$--$0.919$ across non-compensatory forms vs.\ $0.371$ under arithmetic averaging) and eight leave-one-macro-region-out jackknives, zero territories ever enter the Safe and Just corridor and all causal cold-chain elasticities retain their sign (Supplementary Fig.~S1 and Supplementary Tables~S1--S4).
 
 \begin{figure}[H]
 \centering
@@ -253,11 +255,16 @@ Healthy-diet affordability $A_s$ evaluates the exact lognormal household share $
 \subsection*{Stata 17 causal econometrics and cross-language parity protocol}
 We package native Stata~17 commands (\texttt{sjfsi\_databank} and \texttt{sjfsi\_calc}) in \texttt{stata/pkg/} and estimate five panel specifications over 2015--2024 with territory-clustered standard errors: baseline TWFE, low/lower-middle-income interaction TWFE, dynamic ARDL error-correction (\texttt{xtreg d.sjfsi l.sjfsi ...}), log FLW True Cost TWFE, and a post-2020 cold-chain cohort DiD, followed by subsidy-redirection counterfactuals. Independent scripts in R~4.5.2 (\texttt{03\_cross\_lang\_verify.R}) and Stata~17 (\texttt{02\_verify\_parity.do}) recompute $Q_s$ and the pillar composite from exported Parquet/CSV tables, confirming machine-consistent cross-language parity ($\max|\Delta Q_{\text{R}-\text{Py}}| = @@R_DIFF_Q@@$, $\max|\Delta Q_{\text{Stata}-\text{Py}}| = @@ST_DIFF_Q@@$, with $|\Delta Q_{\text{R}} - \Delta Q_{\text{Stata}}| < 10^{-6}$).
 
-\section*{Data and Code Availability}
-All Python package modules, R~4.5.2 MCMC and network scripts, installable Stata~17 \texttt{.ado}/\texttt{.sthlp} commands, automated parity tests (\texttt{pytest}), ZSTD Parquet schema definitions, column-level codebooks with SHA-256 verification checksums (Supplementary Tables~S5--S6) and the interactive TypeScript/React observatory are openly reproducible within the VERITROPH~3.0 repository and detailed in the accompanying Supplementary Information.
+\noindent\textbf{Empirical validation.} Gelman--Rubin convergence diagnostics ($\max\hat{R}=@@MAX_RHAT@@$) are reported in Extended Data Table~2, while Katz--Bonacich trade-network risk metrics appear in Extended Data Table~3. Commodity true social-ecological pricing incorporates the US\$185~tCO$_2$e$^{-1}$ social cost of carbon\cite{rennert2022}.
+
+\section*{Data Availability}
+Country-level macroeconomic, Gini, fertilizer intensity and anemia inputs derive from the public World Bank World Development Indicators API~v2, harmonized with FAO Food Balance Sheet and Food Loss Index series\cite{fao2019}, the UNEP Food Waste Index\cite{unep2024} and Natural Earth 110m vector boundaries (\texttt{ne\_110m\_admin\_0\_countries.geojson}). All 13 immutable Apache Parquet table schemas, SHA-256 checksums and variable glossaries are documented in Supplementary Tables~S6--S7.
+
+\section*{Code Availability}
+The complete MIT-licensed VERITROPH~3.0 codebase—comprising Python MRIO, QUAIDS, B-NLF and robustness modules, R~4.5.2 MCMC and network scripts (\texttt{veritrophR}), installable Stata~17 \texttt{.ado}/\texttt{.sthlp} commands (\texttt{sjfsi\_databank}, \texttt{sjfsi\_calc}), automated \texttt{pytest} parity tests and the TypeScript/React observatory—is openly archived at \href{https://github.com/azontoghost/veritroph}{https://github.com/azontoghost/veritroph} (release tag \texttt{v3.0.1}).
 
 % ============================================================================
-% TABLES
+% MAIN TABLES (Tables 1 & 2 — Total Main Display Items = 5 Figs + 2 Tables = 7)
 % ============================================================================
 \begin{table}[H]
 \centering
@@ -276,6 +283,76 @@ All Python package modules, R~4.5.2 MCMC and network scripts, installable Stata~
 \end{tabular}%
 }
 \end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Stata 17 MP causal panel regressions (2015--2024, territory-clustered SEs) and global/regional policy counterfactuals.}}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Key Regressor / Policy Lever} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{$p$-value} & \textbf{Within-$R^2$ / $N$} \\
+\midrule
+@@STATA_ROWS@@
+\midrule
+@@CF_ROWS@@
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\begin{thebibliography}{40}
+\small
+\bibitem{rockstrom2023} Rockstr\"om, J. \textit{et al.} Safe and just Earth system boundaries. \textit{Nature} \textbf{619}, 102--111 (2023).
+\bibitem{willett2019} Willett, W. \textit{et al.} Food in the Anthropocene: the EAT--Lancet Commission on healthy diets from sustainable food systems. \textit{Lancet} \textbf{393}, 447--492 (2019).
+\bibitem{eatlancet2025} Rockstr\"om, J. \textit{et al.} The EAT--Lancet Commission on healthy, sustainable and just food systems. \textit{Lancet} (2025).
+\bibitem{steffen2015} Steffen, W. \textit{et al.} Planetary boundaries: guiding human development on a changing planet. \textit{Science} \textbf{347}, 1259855 (2015).
+\bibitem{richardson2023} Richardson, K. \textit{et al.} Earth beyond six of nine planetary boundaries. \textit{Sci. Adv.} \textbf{9}, eadh2458 (2023).
+\bibitem{gerten2020} Gerten, D. \textit{et al.} Feeding ten billion people is possible within four terrestrial planetary boundaries. \textit{Nat. Sustain.} \textbf{3}, 200--208 (2020).
+\bibitem{crippa2021} Crippa, M. \textit{et al.} Food systems are responsible for a third of global anthropogenic GHG emissions. \textit{Nat. Food} \textbf{2}, 198--209 (2021).
+\bibitem{campbell2017} Campbell, B.~M. \textit{et al.} Agriculture production as a major driver of the Earth system exceeding planetary boundaries. \textit{Ecol. Soc.} \textbf{22}, 8 (2017).
+\bibitem{springmann2018} Springmann, M. \textit{et al.} Options for keeping the food system within environmental limits. \textit{Nature} \textbf{562}, 519--525 (2018).
+\bibitem{poore2018} Poore, J. \& Nemecek, T. Reducing food's environmental impacts through producers and consumers. \textit{Science} \textbf{360}, 987--992 (2018).
+\bibitem{clark2020} Clark, M.~A. \textit{et al.} Global food system emissions could preclude achieving the $1.5^\circ$ and $2^\circ$C climate change targets. \textit{Science} \textbf{370}, 705--708 (2020).
+\bibitem{sofi2024} FAO, IFAD, UNICEF, WFP \& WHO. \textit{The State of Food Security and Nutrition in the World} (FAO, 2024).
+\bibitem{hirvonen2020} Hirvonen, K., Bai, Y., Headey, D. \& Masters, W.~A. Affordability of the EAT--Lancet reference diet: a global analysis. \textit{Lancet Glob. Health} \textbf{8}, e59--e66 (2020).
+\bibitem{bai2021} Bai, Y. \textit{et al.} Cost and affordability of nutritious diets at retail prices: evidence from 177 countries. \textit{Food Policy} \textbf{99}, 101983 (2021).
+\bibitem{headey2023} Headey, D., Hirvonen, K. \& Alderman, H. Estimating the cost and affordability of healthy diets. \textit{Glob. Food Secur.} \textbf{36}, 100668 (2023).
+\bibitem{fao2019} FAO. \textit{The State of Food and Agriculture 2019: Moving Forward on Food Loss and Waste Reduction} (FAO, 2019).
+\bibitem{unep2024} UNEP. \textit{Food Waste Index Report 2024: Think Eat Save} (UNEP, 2024).
+\bibitem{kummu2012} Kummu, M. \textit{et al.} Lost food, wasted resources: global food supply chain losses and their impacts on freshwater, cropland, and fertiliser use. \textit{Sci. Total Environ.} \textbf{438}, 477--489 (2012).
+\bibitem{chen2020} Chen, C., Chaudhary, A. \& Mathys, A. Nutritional and environmental losses embedded in global food waste. \textit{Resour. Conserv. Recycl.} \textbf{160}, 104912 (2020).
+\bibitem{spang2019} Spang, E.~S. \textit{et al.} Food loss and waste: measurement, drivers, and solutions. \textit{Annu. Rev. Environ. Resour.} \textbf{44}, 117--156 (2019).
+\bibitem{bene2019} B\'en\'e, C. \textit{et al.} Global map and indicators of food system sustainability. \textit{Sci. Data} \textbf{6}, 279 (2019).
+\bibitem{reynolds2019} Reynolds, C. \textit{et al.} Consumption-stage food waste reduction interventions: what works and how to design better interventions. \textit{Food Policy} \textbf{83}, 7--27 (2019).
+\bibitem{van2019} van Geffen, L., van Herpen, E. \& van Trijp, H. Household food waste---how to avoid it? \textit{Food Waste Management} (Palgrave, 2019).
+\bibitem{fao2023} FAO. \textit{The State of Food and Agriculture 2023: Revealing the True Cost of Food to Transform Agrifood Systems} (FAO, 2023).
+\bibitem{hendriks2021} Hendriks, S. \textit{et al.} The true cost and true price of food. \textit{UN Food Systems Summit} (2021).
+\bibitem{fsec2024} Ruggeri Laderchi, C. \textit{et al.} \textit{The Economics of the Food System Transformation} (Food System Economics Commission, 2024).
+\bibitem{schneider2023} Schneider, K.~R. \textit{et al.} The state of food systems worldwide in the countdown to 2030. \textit{Nat. Food} \textbf{4}, 1090--1110 (2023).
+\bibitem{springmann2021} Springmann, M. \& Freund, F. Options for reforming agricultural subsidies from health, climate, and economic perspectives. \textit{Nat. Commun.} \textbf{13}, 82 (2022).
+\bibitem{rennert2022} Rennert, K. \textit{et al.} Comprehensive evidence implies a higher social cost of CO$_2$. \textit{Nature} \textbf{610}, 687--692 (2022).
+\bibitem{banks1997} Banks, J., Blundell, R. \& Lewbel, A. Quadratic Engel curves and consumer demand. \textit{Rev. Econ. Stat.} \textbf{79}, 527--539 (1997).
+\bibitem{whofao2004} WHO \& FAO. \textit{Vitamin and Mineral Requirements in Human Nutrition} 2nd edn (World Health Organization, 2004).
+\bibitem{hurrell2010} Hurrell, R. \& Egli, I. Iron bioavailability and dietary reference values. \textit{Am. J. Clin. Nutr.} \textbf{91}, 1461S--1467S (2010).
+\bibitem{miller2007} Miller, L.~V., Krebs, N.~F. \& Hambidge, K.~M. A mathematical model of zinc absorption in humans as a function of dietary zinc and phytate. \textit{J. Nutr.} \textbf{137}, 135--141 (2007).
+\bibitem{bruckner2019} Bruckner, M. \textit{et al.} FABIO---The Construction of the Food and Agriculture Biomass Input--Output Model. \textit{Environ. Sci. Technol.} \textbf{53}, 11302--11312 (2019).
+\bibitem{lenzen2003} Lenzen, M. Environmentally important paths, linkages and key sectors in the Australian economy. \textit{Struct. Change Econ. Dyn.} \textbf{14}, 1--34 (2003).
+\bibitem{gelman1992} Gelman, A. \& Rubin, D.~B. Inference from iterative simulation using multiple sequences. \textit{Stat. Sci.} \textbf{7}, 457--472 (1992).
+\bibitem{katz1953} Katz, L. A new status index derived from sociometric analysis. \textit{Psychometrika} \textbf{18}, 39--43 (1953).
+\bibitem{bonacich1987} Bonacich, P. Power and centrality: a family of measures. \textit{Am. J. Sociol.} \textbf{92}, 1170--1182 (1987).
+\end{thebibliography}
+
+\section*{Declarations}
+\noindent\textbf{Author contributions:} S.A.S.\ conceived the study, formulated the mathematical and econometric framework, developed the VERITROPH~3.0 polyglot codebase (Python, R, Stata and interactive TypeScript observatory), conducted the empirical analysis and wrote the manuscript. \textbf{Competing interests:} The author declares no competing interests.
+
+% ============================================================================
+% EXTENDED DATA TABLES
+% ============================================================================
+\clearpage
+\section*{Extended Data Tables}
+\renewcommand{\tablename}{Extended Data Table}
+\setcounter{table}{0}
 
 \begin{table}[H]
 \centering
@@ -332,55 +409,6 @@ All Python package modules, R~4.5.2 MCMC and network scripts, installable Stata~
 \end{tabular}%
 }
 \end{table}
-
-\begin{table}[H]
-\centering
-\caption{\textbf{Stata 17 MP causal panel regressions (2015--2024, territory-clustered SEs) and global/regional policy counterfactuals.}}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llcccc@{}}
-\toprule
-\textbf{Model} & \textbf{Key Regressor / Policy Lever} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{$p$-value} & \textbf{Within-$R^2$ / $N$} \\
-\midrule
-@@STATA_ROWS@@
-\midrule
-@@CF_ROWS@@
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-% ============================================================================
-\begin{thebibliography}{22}
-\small
-\bibitem{rockstrom2023} Rockstr\"om, J. \textit{et al.} Safe and just Earth system boundaries. \textit{Nature} \textbf{619}, 102--111 (2023).
-\bibitem{willett2019} Willett, W. \textit{et al.} Food in the Anthropocene: the EAT--Lancet Commission on healthy diets from sustainable food systems. \textit{Lancet} \textbf{393}, 447--492 (2019).
-\bibitem{eatlancet2025} Rockstr\"om, J. \textit{et al.} The EAT--Lancet Commission on healthy, sustainable and just food systems. \textit{Lancet} (2025).
-\bibitem{steffen2015} Steffen, W. \textit{et al.} Planetary boundaries: guiding human development on a changing planet. \textit{Science} \textbf{347}, 1259855 (2015).
-\bibitem{richardson2023} Richardson, K. \textit{et al.} Earth beyond six of nine planetary boundaries. \textit{Sci. Adv.} \textbf{9}, eadh2458 (2023).
-\bibitem{crippa2021} Crippa, M. \textit{et al.} Food systems are responsible for a third of global anthropogenic GHG emissions. \textit{Nat. Food} \textbf{2}, 198--209 (2021).
-\bibitem{campbell2017} Campbell, B.~M. \textit{et al.} Agriculture production as a major driver of the Earth system exceeding planetary boundaries. \textit{Ecol. Soc.} \textbf{22}, 8 (2017).
-\bibitem{springmann2018} Springmann, M. \textit{et al.} Options for keeping the food system within environmental limits. \textit{Nature} \textbf{562}, 519--525 (2018).
-\bibitem{poore2018} Poore, J. \& Nemecek, T. Reducing food's environmental impacts through producers and consumers. \textit{Science} \textbf{360}, 987--992 (2018).
-\bibitem{sofi2024} FAO, IFAD, UNICEF, WFP \& WHO. \textit{The State of Food Security and Nutrition in the World} (FAO, 2024).
-\bibitem{hirvonen2020} Hirvonen, K., Bai, Y., Headey, D. \& Masters, W.~A. Affordability of the EAT--Lancet reference diet: a global analysis. \textit{Lancet Glob. Health} \textbf{8}, e59--e66 (2020).
-\bibitem{bai2021} Bai, Y. \textit{et al.} Cost and affordability of nutritious diets at retail prices: evidence from 177 countries. \textit{Food Policy} \textbf{99}, 101983 (2021).
-\bibitem{headey2023} Headey, D., Hirvonen, K. \& Alderman, H. Estimating the cost and affordability of healthy diets. \textit{Glob. Food Secur.} \textbf{36}, 100668 (2023).
-\bibitem{fao2019} FAO. \textit{The State of Food and Agriculture 2019: Moving Forward on Food Loss and Waste Reduction} (FAO, 2019).
-\bibitem{unep2024} UNEP. \textit{Food Waste Index Report 2024: Think Eat Save} (UNEP, 2024).
-\bibitem{kummu2012} Kummu, M. \textit{et al.} Lost food, wasted resources: global food supply chain losses and their impacts on freshwater, cropland, and fertiliser use. \textit{Sci. Total Environ.} \textbf{438}, 477--489 (2012).
-\bibitem{chen2020} Chen, C., Chaudhary, A. \& Mathys, A. Nutritional and environmental losses embedded in global food waste. \textit{Resour. Conserv. Recycl.} \textbf{160}, 104912 (2020).
-\bibitem{spang2019} Spang, E.~S. \textit{et al.} Food loss and waste: measurement, drivers, and solutions. \textit{Annu. Rev. Environ. Resour.} \textbf{44}, 117--156 (2019).
-\bibitem{bene2019} B\'en\'e, C. \textit{et al.} Global map and indicators of food system sustainability. \textit{Sci. Data} \textbf{6}, 279 (2019).
-\bibitem{reynolds2019} Reynolds, C. \textit{et al.} Consumption-stage food waste reduction interventions: what works and how to design better interventions. \textit{Food Policy} \textbf{83}, 7--27 (2019).
-\bibitem{van2019} van Geffen, L., van Herpen, E. \& van Trijp, H. Household food waste---how to avoid it? \textit{Food Waste Management} (Palgrave, 2019).
-\bibitem{fao2023} FAO. \textit{The State of Food and Agriculture 2023: Revealing the True Cost of Food to Transform Agrifood Systems} (FAO, 2023).
-\bibitem{hendriks2021} Hendriks, S. \textit{et al.} The true cost and true price of food. \textit{UN Food Systems Summit} (2021).
-\bibitem{fsec2024} Ruggeri Laderchi, C. \textit{et al.} \textit{The Economics of the Food System Transformation} (Food System Economics Commission, 2024).
-\bibitem{springmann2021} Springmann, M. \& Freund, F. Options for reforming agricultural subsidies from health, climate, and economic perspectives. \textit{Nat. Commun.} \textbf{13}, 82 (2022).
-\end{thebibliography}
-
-\section*{Declarations}
-\noindent\textbf{Author contributions:} S.A.S.\ conceived the study, formulated the mathematical and econometric framework, developed the VERITROPH~3.0 polyglot codebase (Python, R, Stata and interactive TypeScript observatory), conducted the empirical analysis and wrote the manuscript. \textbf{Competing interests:} The author declares no competing interests.
 
 \end{document}
 """
@@ -574,6 +602,8 @@ def build_manuscript_tex() -> Path:
     ind_r = get_iso("IND")
     gab_r = get_iso("GAB")
 
+    adm_disp = {str(d["iso3"]): d for d in snap3["admin1"]["dispersion"]}
+
     replacements = {
         "@@POP_B@@": f"{pop_b:.2f}",
         "@@MRIO_RHO@@": f"{float(snap['mrioSpectralRadius']):.4f}",
@@ -631,6 +661,14 @@ def build_manuscript_tex() -> Path:
         "@@SR_HIT@@": f"{float(snap3['shockReplay']['spike_hit_rate_pct']):.1f}",
         "@@ADM_N@@": str(int(snap3["admin1"]["admin1_count"])),
         "@@ADM_COUNTRIES@@": str(len(snap3["admin1"]["dispersion"])),
+        "@@GHA_ADM_MIN@@": f"{float(adm_disp['GHA']['min_sjfsi']):.3f}",
+        "@@GHA_ADM_MAX@@": f"{float(adm_disp['GHA']['max_sjfsi']):.3f}",
+        "@@IND_ADM_MIN@@": f"{float(adm_disp['IND']['min_sjfsi']):.3f}",
+        "@@IND_ADM_MAX@@": f"{float(adm_disp['IND']['max_sjfsi']):.3f}",
+        "@@CHN_ADM_MIN@@": f"{float(adm_disp['CHN']['min_sjfsi']):.3f}",
+        "@@CHN_ADM_MAX@@": f"{float(adm_disp['CHN']['max_sjfsi']):.3f}",
+        "@@MEX_ADM_MIN@@": f"{float(adm_disp['MEX']['min_sjfsi']):.3f}",
+        "@@MEX_ADM_MAX@@": f"{float(adm_disp['MEX']['max_sjfsi']):.3f}",
         "@@NA_NLF@@": f"{macro_stats['North America']['nlf']:.1f}",
         "@@ECA_NLF@@": f"{macro_stats['Europe & Central Asia']['nlf']:.1f}",
         "@@SSA_NLF@@": f"{macro_stats['Sub-Saharan Africa']['nlf']:.1f}",

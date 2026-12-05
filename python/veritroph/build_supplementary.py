@@ -57,7 +57,7 @@ SI_TEMPLATE = r"""% !TEX program = pdflatex
 
 \hypersetup{
   colorlinks=true, linkcolor=PrussianBlue, citecolor=PrussianBlue, urlcolor=EmeraldTeal,
-  pdftitle={Supplementary Information: VERITROPH 3.0 Global Safe & Just Agrifood Systems & Data Codebook},
+  pdftitle={Supplementary Information: VERITROPH 3.0 Global Safe and Just Agrifood Systems and Data Codebook},
   pdfauthor={Samuel Asumadu Sarkodie}
 }
 
@@ -81,7 +81,7 @@ SI_TEMPLATE = r"""% !TEX program = pdflatex
 \noindent{\scriptsize\bfseries\color{KickerGold}\textsf{NATURE FOOD \quad\textperiodcentered\quad SUPPLEMENTARY INFORMATION \& DATA CODEBOOK}}
 \vspace{4pt}
 
-\noindent{\LARGE\bfseries\color{Obsidian} Supplementary Information: Reconciling farm-to-fork food attrition, nine planetary boundaries and true social-ecological costs across 243 territories}\par
+\noindent{\LARGE\bfseries\color{Obsidian} Supplementary Information: Reconciling food attrition, nine planetary boundaries and true costs across 243 territories}\par
 \vspace{6pt}
 \noindent{\color{HairlineGold}\rule{\linewidth}{0.85pt}}
 \vspace{8pt}
@@ -136,7 +136,7 @@ We further benchmark five composite index functional forms across all 243 territ
 \section*{Section S2: Econometric Robustness (Placebo DiD, Winsorization \& LOMO Jackknife)}
 % ============================================================================
 
-Supplementary Table~S3 compiles all Stata~17 MP robustness regressions estimated on the 2015--2024 panel ($N = 2,430$) via \texttt{stata/03\_robustness\_checks.do} with territory-clustered standard errors: (i) a pre-2020 placebo difference-in-differences regression ($2015$--$2019$, fake treatment assigned at $2018$, yielding a tiny $+0.0028$ pre-trend differential vs.\ the main post-2020 adoption treatment); (ii) a 1\%/99\% winsorized TWFE specification ($\hat{\beta}_{\text{cc}} = +0.417$, $p = 0.049$); and (iii) an eight-fold Leave-One-Macro-Region-Out (LOMO) TWFE jackknife verifying positive cold-chain infrastructure dividends regardless of which world region is excluded. Global cross-sectional aggregates remain equally stable across all eight LOMO subsamples (Supplementary Table~S3b: pop-weighted SJ-FSI $0.361$--$0.430$, $0$ territories in corridor).
+Supplementary Table~S3 compiles all Stata~17 MP robustness regressions estimated on the 2015--2024 panel ($N = 2,430$) via \texttt{stata/03\_robustness\_checks.do} with territory-clustered standard errors: (i) a pre-2020 placebo difference-in-differences regression ($2015$--$2019$, fake treatment assigned at $2018$, yielding a tiny $+0.0028$ pre-trend differential vs.\ the main post-2020 adoption treatment); (ii) a 1\%/99\% winsorized TWFE specification ($\hat{\beta}_{\text{cc}} = +0.417$, $p = 0.049$); and (iii) an eight-fold Leave-One-Macro-Region-Out (LOMO) TWFE jackknife verifying positive cold-chain infrastructure dividends regardless of which world region is excluded. Global cross-sectional aggregates remain equally stable across all eight LOMO subsamples (Supplementary Table~S4: pop-weighted SJ-FSI $0.361$--$0.430$, $0$ territories in corridor).
 
 \begin{table}[H]
 \centering
@@ -152,11 +152,25 @@ Supplementary Table~S3 compiles all Stata~17 MP robustness regressions estimated
 }
 \end{table}
 
+\begin{table}[H]
+\centering
+\caption{\textbf{Leave-One-Macro-Region-Out (LOMO) cross-sectional jackknife invariance across all eight world regions (2024).}}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Omitted Macro-Region} & \textbf{Territories ($n$)} & \textbf{Pop (B)} & \textbf{Pop-Wtd SJ-FSI} & \textbf{Affordability $A$ (\%)} & \textbf{Safety $B$} & \textbf{Corridor ($n$)} & \textbf{FLW True Cost (\$T)} \\
+\midrule
+@@LOMO_ROWS@@
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 % ============================================================================
 \section*{Section S3: Extended Subnational Admin-1 Disparity Profiles (96 Regions)}
 % ============================================================================
 
-To expose subnational inequities masked by national aggregates, VERITROPH~3.0 downscales @@ADM_N@@ first-level administrative regions across @@ADM_COUNTRIES@@ flagship economies (Ghana, Kenya, Nigeria, India, Vietnam, Egypt, Brazil, United States, China, Indonesia, Germany and Mexico) by integrating urban--rural disposable income gradients, cold-chain density, watershed stress multipliers and post-harvest loss dispersion (Supplementary Table~S4).
+To expose subnational inequities masked by national aggregates, VERITROPH~3.0 downscales @@ADM_N@@ first-level administrative regions across @@ADM_COUNTRIES@@ flagship economies (Ghana, Kenya, Nigeria, India, Vietnam, Egypt, Brazil, United States, China, Indonesia, Germany and Mexico) by integrating urban--rural disposable income gradients, cold-chain density, watershed stress multipliers and post-harvest loss dispersion (Supplementary Table~S5).
 
 \begin{table}[H]
 \centering
@@ -176,7 +190,7 @@ To expose subnational inequities masked by national aggregates, VERITROPH~3.0 do
 \section*{Section S4: Complete Open Databank Architecture and Variable Codebook}
 % ============================================================================
 
-Every quantitative output in the main article and web observatory derives from 13 immutable, ZSTD-compressed Apache Parquet tables (plus Stata \texttt{.dta} and CSV mirrors) governed by a SHA-256 verification manifest (Supplementary Table~S5). Table~S6 documents the core analytical variables, mathematical definitions and physical units across all databank layers.
+Every quantitative output in the main article and web observatory derives from 13 immutable, ZSTD-compressed Apache Parquet tables (plus Stata \texttt{.dta} and CSV mirrors) governed by a SHA-256 verification manifest (Supplementary Table~S6). Supplementary Table~S7 documents the core analytical variables, mathematical definitions and physical units across all databank layers.
 
 \begin{table}[H]
 \centering
@@ -226,7 +240,7 @@ Four automated validation gates execute under \texttt{pytest -v tests/} before e
   \item \textbf{Out-of-Sample Shock Replay \& QUAIDS Axioms:} Verifies Slutsky symmetry and homogeneity ($< 10^{-12}$) plus 2017--2024 CPI shock replay ($\text{OOS }R^2 = @@SR_R2@@$, directional spike hit rate $@@SR_HIT@@\%$).
 \end{enumerate}
 
-\noindent Researchers can query and validate the released databank in any of the three runtimes:
+\noindent All code, schemas, R/Stata packages and automated tests are openly hosted at \url{https://github.com/azontoghost/veritroph}. Researchers can query and validate the released databank in any of the three runtimes:
 \begin{itemize}
   \item \textbf{Python:} \texttt{df = pd.read\_parquet("data/databank/veritroph\_regional\_2024.parquet")}
   \item \textbf{R 4.5.2:} \texttt{source("r\_pkg/veritrophR/R/sjfsi.R"); res <- compute\_sjfsi(df)}
@@ -246,6 +260,7 @@ def build_supplementary_tex() -> Path:
 
     sweep_df = pd.read_csv(OUTPUT_TABLES_DIR / "robustness_param_sweep.csv")
     agg_df = pd.read_csv(OUTPUT_TABLES_DIR / "robustness_aggregators.csv")
+    lomo_df = pd.read_csv(OUTPUT_TABLES_DIR / "robustness_lomo.csv")
     stata_rob = pd.read_csv(OUTPUT_TABLES_DIR / "stata_robustness.csv")
 
     param_labels = {
@@ -273,10 +288,18 @@ def build_supplementary_tex() -> Path:
     stata_rows = []
     for _, r in stata_rob.iterrows():
         chk = str(r["check"]).replace("_", r"\_")
-        omit = str(r["omitted_region"]).replace("&", r"\&")
+        raw_omit = r["omitted_region"]
+        omit = "---" if pd.isna(raw_omit) or str(raw_omit).strip() in ("", "None", "nan") else str(raw_omit).replace("&", r"\&")
         ci_str = f"[{r['ci_lo']:.3f}, {r['ci_hi']:.3f}]"
         stata_rows.append(
             f"{chk} & {omit} & {r['coef']:+.4f} & {r['se']:.4f} & {r['pval']:.3f} & {ci_str} & {r['r2_w']:.3f} / {int(r['n_obs']):,} \\\\"
+        )
+
+    lomo_rows = []
+    for _, r in lomo_df.iterrows():
+        mr = str(r["omitted_macro_region"]).replace("&", r"\&")
+        lomo_rows.append(
+            f"{mr} & {int(r['remaining_territories'])} & {r['remaining_pop_billions']:.3f} & {r['pw_sjfsi']:.4f} & {r['pw_affordability_pct']:.2f} & {r['pw_boundaries']:.4f} & {int(r['corridor_territories'])} & \\${r['remaining_tc_trillion_usd']:.3f}T \\\\"
         )
 
     admin_rows = []
@@ -305,6 +328,7 @@ def build_supplementary_tex() -> Path:
         "@@PARAM_ROWS@@": "\n".join(param_rows),
         "@@AGG_ROWS@@": "\n".join(agg_rows),
         "@@STATA_ROB_ROWS@@": "\n".join(stata_rows),
+        "@@LOMO_ROWS@@": "\n".join(lomo_rows),
         "@@ADMIN_ROWS@@": "\n".join(admin_rows),
         "@@ARTIFACT_ROWS@@": "\n".join(art_rows),
     }
