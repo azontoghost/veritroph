@@ -1,5 +1,7 @@
 # VERITROPH 3.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24878186.svg)](https://doi.org/10.5281/zenodo.24878186)
+
 **Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index (SJ-FSI), QUAIDS Demand Substitution, Bioavailable Nutrient-Loss Footprints, and True Cost Accounting Platform**
 
 - **Author:** Samuel Asumadu Sarkodie (Corresponding Author)
@@ -35,4 +37,25 @@ pytest -v tests/
 
 # Launch interactive observatory:
 npm run dev
+```
+
+## Citation
+
+If you use the VERITROPH 3.0 codebase, R package (`veritrophR`), Stata toolkit (`sjfsi_databank`, `sjfsi_calc`), or Web Observatory, please cite the Zenodo archive:
+
+> Sarkodie, S. A. (2026). *VERITROPH 3.0: Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index, QUAIDS Demand Substitution, and True Cost Accounting Platform* (Version 3.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24878186
+
+*(To cite all versions generally, use the Zenodo concept DOI [10.5281/zenodo.24878185](https://doi.org/10.5281/zenodo.24878185).)*
+
+```bibtex
+@software{sarkodie_veritroph_2026,
+  author       = {Sarkodie, Samuel Asumadu},
+  title        = {{VERITROPH 3.0: Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe \& Just Food Sustainability Index, QUAIDS Demand Substitution, and True Cost Accounting Platform}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {3.0.1},
+  doi          = {10.5281/zenodo.24878186},
+  url          = {https://doi.org/10.5281/zenodo.24878186}
+}
 ```

@@ -4,6 +4,14 @@ message: "If you use the VERITROPH 3.0 software, Parquet databank, R package (ve
 type: software
 version: 3.0.1
 date-released: "2026-12-05"
+doi: "10.5281/zenodo.24878186"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24878186"
+    description: "Zenodo archive for version 3.0.1"
+  - type: doi
+    value: "10.5281/zenodo.24878185"
+    description: "Zenodo concept DOI representing all versions of VERITROPH"
 license: MIT
 repository-code: "https://github.com/azontoghost/veritroph"
 authors:
