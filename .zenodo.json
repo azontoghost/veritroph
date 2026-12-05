@@ -1,8 +1,8 @@
 {
-  "title": "VERITROPH 3.0: Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index, QUAIDS Demand Substitution, and True Cost Accounting Databank",
-  "version": "3.0.0",
-  "upload_type": "dataset",
-  "description": "Reproducible polyglot (Python, R, Stata) global food-systems databank covering 243 inhabited ISO 3166-1 territories (2015-2024) and 96 Admin-1 subnational units across 12 flagship economies across all 9 EAT-Lancet 2.0 planetary boundaries, unified 5-stage FLW MCMC posteriors, bioavailable nutrient-loss footprints (B-NLF), QUAIDS fiscal welfare counterfactuals, 96x96 bilateral MRIO structural leakage paths, and True Cost shadow prices.",
+  "title": "VERITROPH 3.0: Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index, QUAIDS Demand Substitution, and True Cost Accounting Platform",
+  "version": "3.0.1",
+  "upload_type": "software",
+  "description": "Open-source polyglot (Python, R 4.5.2 veritrophR, Stata 17 sjfsi_databank/sjfsi_calc, and React/TypeScript Web Observatory) global food-systems modeling platform spanning 243 inhabited ISO 3166-1 territories (2015-2024) and 96 Admin-1 subnational regions across 12 flagship economies. Integrates a four-chain hierarchical Bayesian logit-normal FLW harmonizer (max R-hat < 1.05), a 96x96 bilateral physical MRIO (Hawkins-Simon rho(A) = 0.0856 < 1) with Structural Path Analysis across all 9 EAT-Lancet 2.0 planetary boundaries, a non-compensatory Safe & Just Food Sustainability Index (SJ-FSI), Slutsky-symmetric QUAIDS fiscal-substitution counterfactuals, WHO/FAO and Miller-Hambidge bioavailable nutrient-loss footprints (B-NLF), Katz-Bonacich shock replay, True Cost shadow pricing, and an automated 12-test parity and hygiene verification suite.",
   "creators": [
     {
       "name": "Sarkodie, Samuel Asumadu",

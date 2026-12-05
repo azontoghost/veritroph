@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "VERITROPH 3.0: Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index, and True Cost Accounting Platform"
 message: "If you use the VERITROPH 3.0 software, Parquet databank, R package (veritrophR), or Stata toolkit, please cite this metadata."
 type: software
-version: 3.0.0
-date-released: "2026-12-02"
+version: 3.0.1
+date-released: "2026-12-05"
 license: MIT
 repository-code: "https://github.com/azontoghost/veritroph"
 authors:
