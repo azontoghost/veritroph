@@ -20,6 +20,6 @@ and territories across 2015-2024, applies publication labels, and returns summar
 {title:Author}
 
 {pstd}
-Samuel Asumadu Sarkodie (Independent Researcher)
+Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana)
 Email: asumadusarkodiesamuel@yahoo.com | ORCID: https://orcid.org/0000-0001-5035-5983
 {smcl}

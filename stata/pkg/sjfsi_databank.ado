@@ -1,5 +1,5 @@
 *! version 3.0.0 02dec2026 VERITROPH 3.0 SJ-FSI & True Cost Accounting Databank Loader
-*! Author: Samuel Asumadu Sarkodie (Independent Researcher)
+*! Author: Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana)
 *! Email: asumadusarkodiesamuel@yahoo.com | ORCID: https://orcid.org/0000-0001-5035-5983
 
 program define sjfsi_databank, rclass

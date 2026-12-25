@@ -14,5 +14,5 @@ compute_sjfsi(df, alpha = 1.5, beta = 0.65, weights = c(1, 1, 1))
 Evaluates the non-compensatory VERITROPH 3.0 SJ-FSI composite across 9 Earth-system boundaries.
 }
 \author{
-Samuel Asumadu Sarkodie (Independent Researcher, ORCID: 0000-0001-5035-5983)
+Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana, ORCID: 0000-0001-5035-5983)
 }

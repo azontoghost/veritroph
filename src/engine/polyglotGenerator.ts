@@ -577,7 +577,7 @@ list region_code sj_fsi policy_sj_fsi delta_sjfsi delta_afford_pp avoided_hidden
 `;
 
   const stataAdo = `*! version 3.0.0 VERITROPH 3.0 SJ-FSI & TCA Databank Stata Wrapper
-*! Author: Samuel Asumadu Sarkodie (Independent Researcher)
+*! Author: Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana)
 *! Syntax: sjfsi_databank, table(regional|commodity|stage) file(string) [region(string) clear]
 
 program define sjfsi_databank, rclass

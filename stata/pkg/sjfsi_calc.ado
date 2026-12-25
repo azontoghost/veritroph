@@ -1,5 +1,5 @@
 *! version 3.0.0 02dec2026 VERITROPH 3.0 Native 9-Boundary SJ-FSI Calculator
-*! Author: Samuel Asumadu Sarkodie (Independent Researcher)
+*! Author: Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana)
 
 program define sjfsi_calc, rclass
     version 17.0

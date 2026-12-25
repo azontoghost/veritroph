@@ -94,7 +94,7 @@ TEX_TEMPLATE = r"""% !TEX program = pdflatex
 
 \vspace{3pt}
 \noindent{\small\color{SubtitleSlate}
-$^{1}$Independent Researcher (Corresponding Author).\\
+$^{1}$El99Link Research and Technologies LTD, Kumasi, Ghana (Corresponding Author).\\
 $^{*}$Correspondence: \href{mailto:asumadusarkodiesamuel@yahoo.com}{asumadusarkodiesamuel@yahoo.com} \quad|\quad ORCID: \href{https://orcid.org/0000-0001-5035-5983}{0000-0001-5035-5983}
 }
 

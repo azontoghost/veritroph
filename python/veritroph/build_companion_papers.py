@@ -32,7 +32,7 @@ authors:
     email: asumadusarkodiesamuel@yahoo.com
     affiliation: 1
 affiliations:
-  - name: Independent Researcher
+  - name: El99Link Research and Technologies LTD, Kumasi, Ghana
     index: 1
 date: 02 December 2026
 bibliography: paper.bib

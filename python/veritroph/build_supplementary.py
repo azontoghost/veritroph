@@ -87,7 +87,7 @@ SI_TEMPLATE = r"""% !TEX program = pdflatex
 \vspace{8pt}
 
 \noindent{\normalsize\bfseries Samuel Asumadu Sarkodie$^{1,*}$}\\
-\noindent{\small\color{SubtitleSlate}$^{1}$Independent Researcher (Corresponding Author) $\cdot$ \href{mailto:asumadusarkodiesamuel@yahoo.com}{asumadusarkodiesamuel@yahoo.com} $\cdot$ ORCID: \href{https://orcid.org/0000-0001-5035-5983}{0000-0001-5035-5983}}
+\noindent{\small\color{SubtitleSlate}$^{1}$El99Link Research and Technologies LTD, Kumasi, Ghana (Corresponding Author) $\cdot$ \href{mailto:asumadusarkodiesamuel@yahoo.com}{asumadusarkodiesamuel@yahoo.com} $\cdot$ ORCID: \href{https://orcid.org/0000-0001-5035-5983}{0000-0001-5035-5983}}
 \vspace{10pt}
 
 % ============================================================================

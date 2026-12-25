@@ -5,7 +5,7 @@
 **Unified Farm-to-Fork Physical MRIO, Nine-Boundary Safe & Just Food Sustainability Index (SJ-FSI), QUAIDS Demand Substitution, Bioavailable Nutrient-Loss Footprints, and True Cost Accounting Platform**
 
 - **Author:** Samuel Asumadu Sarkodie (Corresponding Author)
-- **Affiliation:** Independent Researcher
+- **Affiliation:** El99Link Research and Technologies LTD, Kumasi, Ghana
 - **Email:** asumadusarkodiesamuel@yahoo.com
 - **ORCID:** https://orcid.org/0000-0001-5035-5983
 
